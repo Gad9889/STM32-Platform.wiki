@@ -50,7 +50,7 @@ Platform_t* Platform.onSPI(void (*callback)(SPIMessage_t*));
 
 ```c
 void my_can_handler(CANMessage_t* msg) {
-    UART.printf("CAN ID: 0x%03X\\n", msg->id);
+    P_UART.printf("CAN ID: 0x%03X\\n", msg->id);
 }
 
 Platform.begin(&hcan1, &huart2, NULL, NULL, NULL)
@@ -87,12 +87,12 @@ bool Platform.isHealthy(void);
 
 Controller Area Network communication.
 
-### `CAN.send()`
+### `P_CAN.send()`
 
 Send a CAN message.
 
 ```c
-bool CAN.send(uint16_t id, const uint8_t* data, uint8_t length);
+bool P_CAN.send(uint16_t id, const uint8_t* data, uint8_t length);
 ```
 
 **Parameters:**
@@ -107,35 +107,35 @@ bool CAN.send(uint16_t id, const uint8_t* data, uint8_t length);
 
 ```c
 uint8_t data[] = {0xAA, 0xBB, 0xCC};
-if (CAN.send(0x100, data, 3)) {
-    UART.println("Sent!");
+if (P_CAN.send(0x100, data, 3)) {
+    P_UART.println("Sent!");
 }
 ```
 
-### `CAN.handleRxMessages()`
+### `P_CAN.handleRxMessages()`
 
 Process all received CAN messages in the queue.
 
 ```c
-void CAN.handleRxMessages(void);
+void P_CAN.handleRxMessages(void);
 ```
 
 **Call this in your main loop to process incoming messages.**
 
-### `CAN.availableMessages()`
+### `P_CAN.availableMessages()`
 
 Get number of messages waiting in RX queue.
 
 ```c
-uint16_t CAN.availableMessages(void);
+uint16_t P_CAN.availableMessages(void);
 ```
 
-### `CAN.route()`
+### `P_CAN.route()`
 
 Route specific CAN ID to a handler function.
 
 ```c
-void CAN.route(uint16_t id, void (*handler)(CANMessage_t*));
+void P_CAN.route(uint16_t id, void (*handler)(CANMessage_t*));
 ```
 
 **Example:**
@@ -143,18 +143,18 @@ void CAN.route(uint16_t id, void (*handler)(CANMessage_t*));
 ```c
 void motor_handler(CANMessage_t* msg) {
     uint16_t rpm = (msg->data[0] << 8) | msg->data[1];
-    UART.printf("RPM: %u\\n", rpm);
+    P_UART.printf("RPM: %u\\n", rpm);
 }
 
-CAN.route(0x201, motor_handler);
+P_CAN.route(0x201, motor_handler);
 ```
 
-### `CAN.isReady()`
+### `P_CAN.isReady()`
 
 Check if CAN peripheral is ready.
 
 ```c
-bool CAN.isReady(void);
+bool P_CAN.isReady(void);
 ```
 
 ---
@@ -163,28 +163,28 @@ bool CAN.isReady(void);
 
 Universal Asynchronous Receiver/Transmitter.
 
-### `UART.print()`
+### `P_UART.print()`
 
 Print a string (no newline).
 
 ```c
-void UART.print(const char* str);
+void P_UART.print(const char* str);
 ```
 
-### `UART.println()`
+### `P_UART.println()`
 
 Print a string with newline.
 
 ```c
-void UART.println(const char* str);
+void P_UART.println(const char* str);
 ```
 
-### `UART.printf()`
+### `P_UART.printf()`
 
 Formatted print (like standard printf).
 
 ```c
-void UART.printf(const char* fmt, ...);
+void P_UART.printf(const char* fmt, ...);
 ```
 
 **Example:**
@@ -192,39 +192,39 @@ void UART.printf(const char* fmt, ...);
 ```c
 int speed = 85;
 float temp = 23.5;
-UART.printf("Speed: %d km/h, Temp: %.1f°C\\n", speed, temp);
+P_UART.printf("Speed: %d km/h, Temp: %.1f°C\\n", speed, temp);
 ```
 
-### `UART.write()`
+### `P_UART.write()`
 
 Write raw bytes.
 
 ```c
-bool UART.write(const uint8_t* data, uint16_t length);
+bool P_UART.write(const uint8_t* data, uint16_t length);
 ```
 
-### `UART.handleRxData()`
+### `P_UART.handleRxData()`
 
 Process received UART data.
 
 ```c
-void UART.handleRxData(void);
+void P_UART.handleRxData(void);
 ```
 
-### `UART.availableBytes()`
+### `P_UART.availableBytes()`
 
 Get number of bytes in RX buffer.
 
 ```c
-uint16_t UART.availableBytes(void);
+uint16_t P_UART.availableBytes(void);
 ```
 
-### `UART.read()`
+### `P_UART.read()`
 
 Read one byte.
 
 ```c
-uint8_t UART.read(void);
+uint8_t P_UART.read(void);
 ```
 
 ---
@@ -233,44 +233,44 @@ uint8_t UART.read(void);
 
 Serial Peripheral Interface.
 
-### `SPI.transfer()`
+### `P_SPI.transfer()`
 
 Transfer data (send and receive simultaneously).
 
 ```c
-void SPI.transfer(uint8_t* txData, uint8_t* rxData, uint16_t length);
+void P_SPI.transfer(uint8_t* txData, uint8_t* rxData, uint16_t length);
 ```
 
-### `SPI.transferByte()`
+### `P_SPI.transferByte()`
 
 Transfer a single byte.
 
 ```c
-uint8_t SPI.transferByte(uint8_t data);
+uint8_t P_SPI.transferByte(uint8_t data);
 ```
 
 **Example:**
 
 ```c
-uint8_t response = SPI.transferByte(0x42);
+uint8_t response = P_SPI.transferByte(0x42);
 ```
 
-### `SPI.select()`, `SPI.deselect()`
+### `P_SPI.select()`, `P_SPI.deselect()`
 
 Control chip select pin.
 
 ```c
-void SPI.select(GPIO_TypeDef* port, uint16_t pin);
-void SPI.deselect(GPIO_TypeDef* port, uint16_t pin);
+void P_SPI.select(GPIO_TypeDef* port, uint16_t pin);
+void P_SPI.deselect(GPIO_TypeDef* port, uint16_t pin);
 ```
 
 **Example:**
 
 ```c
-SPI.select(GPIOA, GPIO_PIN_4);
-uint8_t cmd = SPI.transferByte(0x03);  // Read command
-uint8_t data = SPI.transferByte(0x00); // Get data
-SPI.deselect(GPIOA, GPIO_PIN_4);
+P_SPI.select(GPIOA, GPIO_PIN_4);
+uint8_t cmd = P_SPI.transferByte(0x03);  // Read command
+uint8_t data = P_SPI.transferByte(0x00); // Get data
+P_SPI.deselect(GPIOA, GPIO_PIN_4);
 ```
 
 ---
@@ -279,22 +279,22 @@ SPI.deselect(GPIOA, GPIO_PIN_4);
 
 Analog-to-Digital Converter.
 
-### `ADC.readRaw()`
+### `P_ADC.readRaw()`
 
 Read raw ADC value.
 
 ```c
-uint16_t ADC.readRaw(uint8_t channel);
+uint16_t P_ADC.readRaw(uint8_t channel);
 ```
 
 **Returns:** Raw ADC value (0-4095 for 12-bit ADC)
 
-### `ADC.readVoltage()`
+### `P_ADC.readVoltage()`
 
 Read ADC value as voltage.
 
 ```c
-float ADC.readVoltage(uint8_t channel);
+float P_ADC.readVoltage(uint8_t channel);
 ```
 
 **Returns:** Voltage in volts
@@ -302,24 +302,24 @@ float ADC.readVoltage(uint8_t channel);
 **Example:**
 
 ```c
-float voltage = ADC.readVoltage(0);
-UART.printf("Voltage: %.2fV\\n", voltage);
+float voltage = P_ADC.readVoltage(0);
+P_UART.printf("Voltage: %.2fV\\n", voltage);
 ```
 
-### `ADC.handleConversions()`
+### `P_ADC.handleConversions()`
 
 Process ADC conversions (for DMA mode).
 
 ```c
-void ADC.handleConversions(void);
+void P_ADC.handleConversions(void);
 ```
 
-### `ADC.calibrate()`
+### `P_ADC.calibrate()`
 
 Calibrate ADC.
 
 ```c
-void ADC.calibrate(void);
+void P_ADC.calibrate(void);
 ```
 
 ---
@@ -328,37 +328,37 @@ void ADC.calibrate(void);
 
 Pulse Width Modulation (Timer).
 
-### `PWM.start()`, `PWM.stop()`
+### `P_PWM.start()`, `P_PWM.stop()`
 
 Start/stop PWM output.
 
 ```c
-void PWM.start(TIM_HandleTypeDef* htim, uint32_t channel);
-void PWM.stop(TIM_HandleTypeDef* htim, uint32_t channel);
+void P_PWM.start(TIM_HandleTypeDef* htim, uint32_t channel);
+void P_PWM.stop(TIM_HandleTypeDef* htim, uint32_t channel);
 ```
 
-### `PWM.setFrequency()`
+### `P_PWM.setFrequency()`
 
 Set PWM frequency in Hz.
 
 ```c
-void PWM.setFrequency(TIM_HandleTypeDef* htim, uint32_t hz);
+void P_PWM.setFrequency(TIM_HandleTypeDef* htim, uint32_t hz);
 ```
 
-### `PWM.setDutyCycle()`
+### `P_PWM.setDutyCycle()`
 
 Set duty cycle (0-100%).
 
 ```c
-void PWM.setDutyCycle(TIM_HandleTypeDef* htim, uint32_t channel, float percent);
+void P_PWM.setDutyCycle(TIM_HandleTypeDef* htim, uint32_t channel, float percent);
 ```
 
 **Example:**
 
 ```c
-PWM.start(&htim2, TIM_CHANNEL_1);
-PWM.setFrequency(&htim2, 1000);  // 1 kHz
-PWM.setDutyCycle(&htim2, TIM_CHANNEL_1, 75.0);  // 75%
+P_PWM.start(&htim2, TIM_CHANNEL_1);
+P_PWM.setFrequency(&htim2, 1000);  // 1 kHz
+P_PWM.setDutyCycle(&htim2, TIM_CHANNEL_1, 75.0);  // 75%
 ```
 
 ---
